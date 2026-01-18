@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Casa Silvana – Abschluss</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body{
+    margin:0;
+    padding:40px;
+    font-family:'Playfair Display', serif;
+    background: linear-gradient(135deg,#eef7ff,#ffffff);
+    color:#23465b;
+  }
+
+  #container{
+    max-width:720px;
+    margin: 0 auto;
+    background:#ffffff;
+    border:2px solid #bfe0f3;
+    border-radius:16px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  h2{
+    margin:0 0 18px 0;
+    text-align:center;
+    font-size:30px;
+    color:#2b6280;
+    border-bottom:1px solid #bfe0f3;
+    padding-bottom:12px;
+  }
+
+  .sub{
+    text-align:center;
+    color:#3f6f8a;
+    font-style:italic;
+    margin-bottom:26px;
+  }
+
+  .card{
+    background:#f6fbff;
+    border:1px solid #bfe0f3;
+    border-radius:14px;
+    padding:18px;
+  }
+
+  label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+
+  input{
+    width:100%;
+    padding:12px 12px;
+    font-size:16px;
+    border-radius:10px;
+    border:1px solid #bfe0f3;
+    outline:none;
+    background:#ffffff;
+    color:#123040;
+    box-sizing:border-box;
+  }
+
+  .btn{
+    width:100%;
+    margin-top:12px;
+    padding:12px 14px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#7fc3ea;
+    color:#ffffff;
+    transition:.2s;
+  }
+  .btn:hover{ background:#5fb3e3; }
+
+  .error{
+    margin-top:10px;
+    font-weight:600;
+    color:#b0162a;
+    min-height: 22px;
+  }
+
+  #successBox{
+    display:none;
+    margin-top:18px;
+    padding:16px;
+    border-radius:14px;
+    border:1px solid #bfe0f3;
+    background:#ffffff;
+  }
+
+  .successTitle{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:10px;
+    color:#2b6280;
+  }
+
+  audio{ width:100%; margin-top:8px; }
+</style>
+</head>
+
+<body>
+<div id="container">
+  <h2>◆ Casa Silvana – Abschluss ◆</h2>
+  <div class="sub">Gib die endgültige Lösung ein, um den Abschluss zu öffnen.</div>
+
+  <div class="card" id="inputCard">
+    <label for="loesung">Rätsel-Lösung</label>
+    <input id="loesung" type="text" placeholder="Lösung eingeben..." autocomplete="off" />
+    <button class="btn" id="checkBtn" type="button">Prüfen</button>
+    <div class="error" id="err"></div>
+  </div>
+
+  <div id="successBox">
+    <div class="successTitle">Zugriff gewährt</div>
+    <div>Die Abschlussdatei wurde freigeschaltet.</div>
+    <div id="audioWrap"></div>
+  </div>
+</div>
+
+<script>
+  // ✅ HIER EINTRAGEN:
+  const RICHTIGE_LOESUNG = "HIER_DEINE_LOESUNG"; // z.B. "CASASILVANA"
+  const AUDIO_DATEI = "abschluss.ogg";            // oder "abschluss.mp3"
+  const AUDIO_MIME  = "audio/ogg";                // bei mp3: "audio/mpeg"
+
+  function norm(s){
+    return (s ?? "").toString().trim().toLowerCase();
+  }
+
+  function unlock(){
+    const eingabe = document.getElementById("loesung").value;
+    const err = document.getElementById("err");
+    const ok = norm(eingabe) === norm(RICHTIGE_LOESUNG);
+
+    if(!ok){
+      err.textContent = "❌ Das ist nicht die richtige Lösung.";
+      return;
+    }
+
+    err.textContent = "";
+    document.getElementById("inputCard").style.display = "none";
+    document.getElementById("successBox").style.display = "block";
+
+    // Audio wird erst JETZT in die Seite eingesetzt (geladen)
+    document.getElementById("audioWrap").innerHTML = `
+      <audio controls>
+        <source src="${AUDIO_DATEI}" type="${AUDIO_MIME}">
+        Dein Browser unterstützt dieses Audioformat nicht.
+      </audio>
+    `;
+
+    // optional: Autoplay (wenn Browser erlaubt)
+    const a = document.querySelector("#audioWrap audio");
+    if(a) a.play().catch(()=>{});
+  }
+
+  document.getElementById("checkBtn").addEventListener("click", unlock);
+  document.getElementById("loesung").addEventListener("keydown", (e)=>{
+    if(e.key === "Enter") unlock();
+  });
+</script>
+</body>
+</html>
