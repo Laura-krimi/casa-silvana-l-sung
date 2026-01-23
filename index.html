@@ -103,7 +103,7 @@
     color:#2b6280;
   }
 
-  audio{ width:100%; margin-top:10px; }
+  audio{ width:100%; margin-top:12px; }
 </style>
 </head>
 
@@ -128,18 +128,19 @@
       Öffnet jetzt den 4. Umschlag: Auflösung und lest die Geschichte.
       Anschließend könnt Ihr euch Audio: Auflösung anhören
     </div>
+
+    <button class="btn" id="playBtn" style="margin-top:16px;">
+      ▶ Jetzt Auflösung anhören
+    </button>
+
     <div id="audioWrap"></div>
   </div>
 </div>
 
 <script>
   const RICHTIGE_LOESUNG = "Olivia";
-
-  // Abschluss-Audio (Dateiname ggf. anpassen)
   const AUDIO_DATEI = "Die_Tat.mp3";
-const AUDIO_MIME  = "audio/mpeg";
-
-
+  const AUDIO_MIME  = "audio/mpeg";
 
   function norm(s){
     return (s ?? "").toString().trim().toLowerCase();
@@ -157,21 +158,23 @@ const AUDIO_MIME  = "audio/mpeg";
     err.textContent = "";
     document.getElementById("inputCard").style.display = "none";
     document.getElementById("successBox").style.display = "block";
+  }
 
+  function playAudio(){
     document.getElementById("audioWrap").innerHTML = `
-      <audio controls>
+      <audio controls autoplay>
         <source src="${AUDIO_DATEI}" type="${AUDIO_MIME}">
       </audio>
     `;
-
-    const a = document.querySelector("#audioWrap audio");
-    if (a) a.play().catch(()=>{});
+    document.getElementById("playBtn").style.display = "none";
   }
 
   document.getElementById("checkBtn").addEventListener("click", unlock);
   document.getElementById("loesung").addEventListener("keydown", e => {
     if (e.key === "Enter") unlock();
   });
+
+  document.getElementById("playBtn").addEventListener("click", playAudio);
 </script>
 </body>
 </html>
