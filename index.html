@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Casa Silvana – Abschluss</title>
+<title>Casa Silvana – Lösung</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -57,20 +57,19 @@
 
   input{
     width:100%;
-    padding:12px 12px;
+    padding:12px;
     font-size:16px;
     border-radius:10px;
     border:1px solid #bfe0f3;
     outline:none;
     background:#ffffff;
     color:#123040;
-    box-sizing:border-box;
   }
 
   .btn{
     width:100%;
     margin-top:12px;
-    padding:12px 14px;
+    padding:12px;
     font-size:16px;
     border:none;
     border-radius:10px;
@@ -85,7 +84,7 @@
     margin-top:10px;
     font-weight:600;
     color:#b0162a;
-    min-height: 22px;
+    min-height:22px;
   }
 
   #successBox{
@@ -104,34 +103,41 @@
     color:#2b6280;
   }
 
-  audio{ width:100%; margin-top:8px; }
+  audio{ width:100%; margin-top:10px; }
 </style>
 </head>
 
 <body>
 <div id="container">
-  <h2>◆ Casa Silvana – Abschluss ◆</h2>
-  <div class="sub">Gib die endgültige Lösung ein, um den Abschluss zu öffnen.</div>
+  <h2>◆ Casa Silvana – Lösung ◆</h2>
+
+  <div class="sub">
+    Bitte gebt den Vornamen des Charakters ein um die Auflösung zu entschlüsseln
+  </div>
 
   <div class="card" id="inputCard">
-    <label for="loesung">Rätsel-Lösung</label>
-    <input id="loesung" type="text" placeholder="Lösung eingeben..." autocomplete="off" />
+    <label for="loesung">Wer ist der Mörder von Lord Cedric Gravenmoor?</label>
+    <input id="loesung" type="text" placeholder="Vorname eingeben..." autocomplete="off" />
     <button class="btn" id="checkBtn" type="button">Prüfen</button>
     <div class="error" id="err"></div>
   </div>
 
   <div id="successBox">
     <div class="successTitle">Zugriff gewährt</div>
-    <div>Die Abschlussdatei wurde freigeschaltet.</div>
+    <div>
+      Öffnet jetzt den 4. Umschlag: Auflösung und lest die Geschichte.
+      Anschließend könnt Ihr euch Audio: Auflösung anhören
+    </div>
     <div id="audioWrap"></div>
   </div>
 </div>
 
 <script>
-  // ✅ HIER EINTRAGEN:
-  const RICHTIGE_LOESUNG = "HIER_DEINE_LOESUNG"; // z.B. "CASASILVANA"
-  const AUDIO_DATEI = "abschluss.ogg";            // oder "abschluss.mp3"
-  const AUDIO_MIME  = "audio/ogg";                // bei mp3: "audio/mpeg"
+  const RICHTIGE_LOESUNG = "Olivia";
+
+  // Abschluss-Audio (Dateiname ggf. anpassen)
+  const AUDIO_DATEI = "aufloesung.ogg";
+  const AUDIO_MIME  = "audio/ogg"; // bei mp3: audio/mpeg
 
   function norm(s){
     return (s ?? "").toString().trim().toLowerCase();
@@ -140,10 +146,9 @@
   function unlock(){
     const eingabe = document.getElementById("loesung").value;
     const err = document.getElementById("err");
-    const ok = norm(eingabe) === norm(RICHTIGE_LOESUNG);
 
-    if(!ok){
-      err.textContent = "❌ Das ist nicht die richtige Lösung.";
+    if (norm(eingabe) !== norm(RICHTIGE_LOESUNG)) {
+      err.textContent = "Das ist leider falsch probiert es gerne noch einmal";
       return;
     }
 
@@ -151,22 +156,19 @@
     document.getElementById("inputCard").style.display = "none";
     document.getElementById("successBox").style.display = "block";
 
-    // Audio wird erst JETZT in die Seite eingesetzt (geladen)
     document.getElementById("audioWrap").innerHTML = `
       <audio controls>
         <source src="${AUDIO_DATEI}" type="${AUDIO_MIME}">
-        Dein Browser unterstützt dieses Audioformat nicht.
       </audio>
     `;
 
-    // optional: Autoplay (wenn Browser erlaubt)
     const a = document.querySelector("#audioWrap audio");
-    if(a) a.play().catch(()=>{});
+    if (a) a.play().catch(()=>{});
   }
 
   document.getElementById("checkBtn").addEventListener("click", unlock);
-  document.getElementById("loesung").addEventListener("keydown", (e)=>{
-    if(e.key === "Enter") unlock();
+  document.getElementById("loesung").addEventListener("keydown", e => {
+    if (e.key === "Enter") unlock();
   });
 </script>
 </body>
